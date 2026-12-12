@@ -4,9 +4,9 @@
 
 class Train {
 private:
-    std::string destination;  // Пункт назначения
-    int trainNumber;          // Номер поезда
-    std::string departureTime; // Время отправления
+    std::string destination;   // Пункт назначения
+    int trainNumber;           // Номер поезда
+    std::string departureTime; // Время отправления (формат ЧЧ:ММ)
 
 public:
     Train();
