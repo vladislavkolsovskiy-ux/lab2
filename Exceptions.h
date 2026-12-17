@@ -5,18 +5,25 @@
 class InvalidInputException : public std::exception {
     std::string message;
 public:
-    InvalidInputException(const std::string& msg) : message("Invalid input: " + msg) {}
-    const char* what() const noexcept override { return message.c_str(); }
+    explicit InvalidInputException(const std::string& msg);
+    const char* what() const noexcept override;
 };
 
 class EmptyContainerException : public std::exception {
 public:
-    const char* what() const noexcept override { return "Error: Container is empty!"; }
+    const char* what() const noexcept override;
 };
 
 class NotFoundException : public std::exception {
     std::string message;
 public:
-    NotFoundException(const std::string& msg) : message("Not found: " + msg) {}
-    const char* what() const noexcept override { return message.c_str(); }
+    explicit NotFoundException(const std::string& msg);
+    const char* what() const noexcept override;
+};
+
+class FileOpenException : public std::exception {
+    std::string message;
+public:
+    explicit FileOpenException(const std::string& fileName);
+    const char* what() const noexcept override;
 };
